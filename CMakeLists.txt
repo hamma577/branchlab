@@ -9,7 +9,7 @@ if(MSVC)
   add_compile_options(/W4 /permissive-)
 endif()
 
-add_library(branchlab_core src/core/version.cpp src/core/vm.cpp)
+add_library(branchlab_core src/core/version.cpp src/core/vm.cpp src/core/snapshot.cpp)
 target_include_directories(branchlab_core PUBLIC include)
 
 include(FetchContent)
@@ -19,7 +19,7 @@ set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googletest)
 
 enable_testing()
-add_executable(branchlab_tests tests/unit/version_test.cpp tests/unit/isa_test.cpp tests/unit/vm_test.cpp)
+add_executable(branchlab_tests tests/unit/version_test.cpp tests/unit/isa_test.cpp tests/unit/vm_test.cpp tests/unit/snapshot_test.cpp)
 target_link_libraries(branchlab_tests PRIVATE branchlab_core GTest::gtest_main)
 add_test(NAME branchlab_tests COMMAND branchlab_tests)
 add_executable(branchlab_bench bench/vm_bench.cpp)
