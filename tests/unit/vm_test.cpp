@@ -174,3 +174,23 @@ TEST(Vm, RejectsBadRegisterIndex) {
   EXPECT_EQ(run(p, s, kBig), Stop::Fault);
   EXPECT_EQ(s.fault, Fault::InvalidInstruction);
 }
+TEST(Vm, MovCopiesRegister) {
+  Program p{{mk(Opcode::MovI, 1, 0, 0, 42), mk(Opcode::Mov, 2, 1), mk(Opcode::Halt)}};
+  VmState s;
+  ASSERT_EQ(run(p, s, kBig), Stop::Halted);
+  EXPECT_EQ(s.r[2], 42u);
+  EXPECT_EQ(s.r[1], 42u);
+}
+
+TEST(Vm, JzBranchesOnlyWhenZero) {
+  Program taken{{mk(Opcode::Jz, 0, 1, 0, 2), mk(Opcode::MovI, 2, 0, 0, 99), mk(Opcode::Halt)}};
+  VmState a;
+  ASSERT_EQ(run(taken, a, kBig), Stop::Halted);
+  EXPECT_EQ(a.r[2], 0u);
+
+  Program not_taken{{mk(Opcode::MovI, 1, 0, 0, 5), mk(Opcode::Jz, 0, 1, 0, 3),
+                     mk(Opcode::MovI, 2, 0, 0, 99), mk(Opcode::Halt)}};
+  VmState b;
+  ASSERT_EQ(run(not_taken, b, kBig), Stop::Halted);
+  EXPECT_EQ(b.r[2], 99u);
+}
