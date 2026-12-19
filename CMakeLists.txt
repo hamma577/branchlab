@@ -19,6 +19,6 @@ set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(googletest)
 
 enable_testing()
-add_executable(branchlab_tests tests/unit/version_test.cpp)
+add_executable(branchlab_tests tests/unit/version_test.cpp tests/unit/isa_test.cpp)
 target_link_libraries(branchlab_tests PRIVATE branchlab_core GTest::gtest_main)
 add_test(NAME branchlab_tests COMMAND branchlab_tests)
